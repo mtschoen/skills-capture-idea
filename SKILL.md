@@ -10,6 +10,7 @@ Externalize a brainstorming conversation into a durable, projdash-indexed folder
 ## When this skill fires
 
 Triggers are the user saying things like:
+
 - "capture this as a project"
 - "let's start a folder for this"
 - "jot this down as an idea"
@@ -47,6 +48,7 @@ The `superpowers:brainstorming` skill's HARD-GATE forbids invoking implementatio
 ## Errors from `create_project`
 
 If the tool raises:
+
 - **ValueError / FileExistsError** — relay the message to the user and offer to retry with a different name or parent dir. Do not retry automatically.
 - **warning** in the return dict — relay verbatim so the user knows the folder won't be auto-rediscovered during `projdash scan`.
 
