@@ -54,8 +54,8 @@ If the tool raises:
 
 ## Out of scope for this skill
 
-- Git init (the future `promote-project` skill covers this)
-- Language scaffolding, LICENSE, .gitignore
+- Git init (the `promote-project` skill covers this)
+- Language scaffolding, LICENSE, .gitignore, linters/hooks, CI, remotes — `promote-project` handles all of it once the stack is decided
 - Moving existing files into the new folder
 - Editing existing idea folders (regular file editing is fine)
 - Templates — for v1, file choice is pure LLM judgment
