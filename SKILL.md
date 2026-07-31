@@ -1,6 +1,6 @@
 ---
 name: capture-idea
-description: Use when the user wants to externalize a brainstorming conversation into a new project folder. Triggers include "capture this as a project", "let's start a folder for this", "jot this down as an idea", "put this somewhere I won't forget". Creates a folder via project-tracker's `create_project` MCP tool and writes summary files derived from the conversation substance. Distinct from `superpowers:brainstorming` (which explores an idea) - this is the externalization step that takes brainstorm output to disk. Requires the project-tracker MCP server.
+description: Use when the user wants to externalize a brainstorming conversation into a new project folder. Triggers include "capture this as a project", "let's start a folder for this", "jot this down as an idea", "put this somewhere I won't forget". Creates a folder via project-tracker's `create_project` MCP tool and writes summary files derived from the conversation substance. Distinct from `superpowers:brainstorming` (which explores an idea) - this is the externalization step that takes brainstorm output to disk. Uses the project-tracker MCP server when available; otherwise creates the folder directly and records it in ~/.project-tracker/projects.json.
 ---
 
 # capture-idea
@@ -33,6 +33,7 @@ The `superpowers:brainstorming` skill's HARD-GATE forbids invoking implementatio
    - Required: `name`
    - Optional: `parent_dir`, `description` (one-line), `status` (defaults to `incubating`)
    - Returns: `{path, project_id, status, warning}`. If `warning` is non-null, relay it to the user verbatim.
+   - **If the MCP server is unavailable**, create the folder yourself (`mkdir -p <parent_dir>/<name>`) and append `{name, path, status, description}` to `~/.project-tracker/projects.json` (create the file with `[]` if missing).
 
 4. **Write files at your judgment.** No rigid trio. The three files below are strong defaults - include them unless the conversation clearly doesn't call for them, and add others (e.g. `RESEARCH.md`) if useful:
    - **`README.md`** - one-paragraph elevator pitch, current status, table of contents pointing to sibling files.
@@ -42,7 +43,7 @@ The `superpowers:brainstorming` skill's HARD-GATE forbids invoking implementatio
 5. **Report back.** Return:
    - Folder path
    - Files written (list)
-   - project-tracker project ID
+   - project-tracker project ID (or the registry entry, in fallback mode)
    - One-line "next step" suggestion (continue brainstorming, pick up later via `find-task`, etc.)
 
 ## Errors from `create_project`
