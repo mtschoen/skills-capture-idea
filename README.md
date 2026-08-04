@@ -1,6 +1,6 @@
 # capture-idea
 
-A Claude Code skill that externalizes a brainstorming conversation into a durable, projdash-indexed project folder — turning "we were just talking about a cool idea" into a folder on disk with the conversation substance, an elevator pitch, and a starter plan.
+A Claude Code skill that externalizes a brainstorming conversation into a durable, project-tracker-indexed project folder - turning "we were just talking about a cool idea" into a folder on disk with the conversation substance, an elevator pitch, and a starter plan.
 
 ## When it fires
 
@@ -10,7 +10,7 @@ It sits between `superpowers:brainstorming` (which explores an idea) and `superp
 
 ## What it does
 
-Confirms intent, proposes a kebab-case folder name, creates the folder via projdash's `create_project` MCP tool, and writes summary files derived from the conversation (typically `README.md`, `BRAINSTORM.md`, `PLAN.md`). Requires the projdash MCP server.
+Confirms intent, proposes a kebab-case folder name, creates the folder via project-tracker's `create_project` MCP tool, and writes summary files derived from the conversation (typically `README.md`, `BRAINSTORM.md`, `PLAN.md`). Uses the project-tracker MCP server when available; otherwise creates the folder directly and records it in `~/.project-tracker/projects.json`.
 
 The authoritative spec is [`SKILL.md`](SKILL.md).
 
