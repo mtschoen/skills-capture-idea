@@ -33,7 +33,7 @@ The `superpowers:brainstorming` skill's HARD-GATE forbids invoking implementatio
    - Required: `name`
    - Optional: `parent_dir`, `description` (one-line), `status` (defaults to `incubating`)
    - Returns: `{path, project_id, status, warning}`. If `warning` is non-null, relay it to the user verbatim.
-   - **If the MCP server is unavailable**, create the folder yourself (`mkdir -p <parent_dir>/<name>`) and append `{name, path, status, description}` to `~/.project-tracker/projects.json` (create the file with `[]` if missing).
+   - **If the MCP server is unavailable**, create the folder yourself (`mkdir -p <parent_dir>/<name>`) and append `{name, path, status, description}` to `~/.project-tracker/projects.json` (create the file with `[]` if missing). The registry is an *agent-maintained* convention for installs without project-tracker: the agent creates it, appends to it, and reads it; the project-tracker tool itself never touches this file (its own store is a SQLite database under `~/.project_tracker/` - note the underscore). If the user later installs project-tracker, entries promote into the real tracker with `project-tracker project register <path>`.
 
 4. **Write files at your judgment.** No rigid trio. The three files below are strong defaults - include them unless the conversation clearly doesn't call for them, and add others (e.g. `RESEARCH.md`) if useful:
    - **`README.md`** - one-paragraph elevator pitch, current status, table of contents pointing to sibling files.
