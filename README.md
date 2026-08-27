@@ -1,3 +1,12 @@
+> [!NOTE]
+> **This repository has moved.** Its content, history, and issues now live in
+> [schoen-lab](https://github.com/mtschoen/schoen-lab) under
+> `packages/project_tracker/skills/capture-idea/`, because it ships alongside the tool it depends on: a skill
+> whose value collapses without a specific tool belongs with that tool, not
+> in a set that advertises itself as portable.
+> See [skills-dev#25](https://github.com/mtschoen/skills-dev) for the rationale.
+> This repository is archived and read-only.
+
 # capture-idea
 
 A skill that externalizes a brainstorming conversation into a durable, project-tracker-indexed project folder - turning "we were just talking about a cool idea" into a folder on disk with the conversation substance, an elevator pitch, and a starter plan.
